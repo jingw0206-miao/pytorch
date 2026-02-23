@@ -1,0 +1,26 @@
+宇宙充满着信息.信息为多学科领域提供了一种共同的语言:从...到...(省略), 无论什么形式, 所有事物必须遵循信息论的法则.通过信息论, 我们可以测量和比较在不同的信号中, 有多少信息展现出来.在这一节, 我们将会探索信息论的基本概念和它在机器学习中的应用.
+在我们开始之前, 我们先勾勒出机器学习和和信息论的关系. 机器学习旨在从数据中提取出有趣的信号和做出重要的预测. 在另一方面, 信息论研究编码, 解码, 传输和处理信息. 因此, 信息论为在机器学习系统中讨论信息处理提供了基本的语言. 例如, 很多机器学习应用使用交叉熵损失. 这一损失是直接来源于信息论.
+Let's start with the "soul" of information theory: information. Infrmation can be encoded in anything with a particular sequence of one or more encoding formats. Suppose that we task ourselves with trying to define a notion of information. What could be our starting point?
+Consider the following thought experiment. We have a friend with a deck of cards. They will shuffle the deck, fli over some cards, and tell us statements about the cards. We will try to assess the information content of each statement. First they flip over a card and say, " I see a heart." This provides us some information, but in reality there are only 4 different suits that were possible, eaxh equally likely, so we are not surprised by this outcome. We hope that whatever the measure of information, this event should have low information content.
+First, they flip over a card and tell us, " I see a card." This provides us with no information at all. We were already certain that this was the case so we hope the information should be zero.
+Next, they flip over a card and say, " This is the 3 of spades." This is more information. Indeed there 52 were equally likely possible outcomes, and our friend told us which one it was. This should be a medium amount of information.
+Let's take to the logical extreme. Suppose that finally they flip over every card from the deck and read off the entire sequence of the shuffled deck. There are 52! different orders to the deck, again all equally likely, so we need a lot of informatioin to know which one it is!
+any notion of information we develop must comform to this intuition. Indeed in the next sections we will learn how to compute that these events 0, 2, 5.7, 255.6 bits of information respectively.
+If we read through experiments, we see a natural idea. As a starting point, rather than caring about the knowledge, we may build off the idea that the degree of surprise or the abstract possibility of the event. For example, if we want to describe an unusual event, we need a lot information. for a common event, we may not need much infomation.
+In 1948, Claude E. Shannon published A Mathematical Theory of Communication establishing the theory of informaion. In his article, Shannon introduced the concept of information entropy for the first time. We will begin our journey here.
+Since information embodies the abstract possibility of an event, how do we map the possibility to the number of bits? Shannon introduced the terminology bit as the unit of information, which was originally created by John Tukey. So what is a 'bit' and why do we use it to measure information? Historically, an antique transmitter(老实发报机) can only send or receive two types of code : 0 and 1. Indeed , binary encoding is still in common use on all modern digital computers. In this way, any information is encoded by a series of 0 and 1. And hence, a series of binary digits of n lenfth conains n bits of information.
+Now, suppose that for any series of 01 codes, each of occurs with a probability of 1/2. Hence an event X with a series of code of length n, occurs with a probability of 1/2^n. At the same time, as we mentioned before, this series contains n bits of information. So, can we generalize(推广, 概括, 泛化) p to a function that can transer the probability to the number of bits? Shannon gave the answer by define self-information, I(X) = -log2(p), as the bits of information we have received for this event. Note that we will always use base-2 logarithms in this section. For the sake of simplicity, the rest of this section will omit the subscript 2 in the logrithm notation.
+Entroy
+
+As self-information only measures the inormation of a single discrete event, we need a more generalize measure for any random variable of either discrete or continuous distribution.
+
+Motivating Entropy
+
+Let's try to get specific about what we want. This will be an informal statement of what are known as the axioms(公理) of Shannon entropy.It will turn out that the following collection of common-sense statements force us to a unnique definition of information. A formal version of these axioms, along with several others may be found in Csiczar
+1.The information we gain by observing a random varible does not depend on what we call the elements, or the presence of additional elements ehich have probability zero.
+2.The information we gain by observing two random variables is no more than the sum of the information we gain by observing them separately. If they are idependent, then it is exactly the sum.
+3.The information gained when observing cerain events is zero.
+While proving this facts is beyond the scope of our text, it is important to know that this uniquely determines the form that enropy must take. The only ambiguity that these allow is in the choice of funfamental units, which is most often normalized by making the choice we saw before that the information provided by a single fair coin flip is one bi.
+Definition
+
+
